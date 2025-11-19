@@ -1,0 +1,75 @@
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { MessageCircle, MapPin, Mail } from "lucide-react";
+
+const Contact = () => {
+  const handleWhatsAppClick = () => {
+    window.open("https://wa.me/5511999999999", "_blank");
+  };
+
+  return (
+    <section className="py-20 bg-background">
+      <div className="container mx-auto px-4">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
+            Entre em Contato
+          </h2>
+          <p className="text-xl text-muted-foreground mb-12">
+            Estamos prontos para atender suas necessidades com agilidade e profissionalismo
+          </p>
+
+          <div className="grid md:grid-cols-3 gap-6 mb-12">
+            <Card>
+              <CardContent className="p-6 text-center">
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                  <MapPin className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="font-semibold text-foreground mb-2">Localização</h3>
+                <p className="text-muted-foreground">Pinheiros, São Paulo</p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-6 text-center">
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                  <Mail className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="font-semibold text-foreground mb-2">Email</h3>
+                <p className="text-muted-foreground text-sm">ferizollasolucoesintegradas@gmail.com</p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-6 text-center">
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                  <MessageCircle className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="font-semibold text-foreground mb-2">WhatsApp</h3>
+                <p className="text-muted-foreground">Atendimento Rápido</p>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="bg-gradient-to-r from-primary to-accent p-12 rounded-lg text-primary-foreground">
+            <h3 className="text-3xl font-bold mb-4">
+              Pronto para começar seu projeto?
+            </h3>
+            <p className="text-xl mb-8 text-primary-foreground/90">
+              Fale conosco agora e receba um orçamento claro e detalhado
+            </p>
+            <Button 
+              size="lg"
+              onClick={handleWhatsAppClick}
+              className="bg-background text-foreground hover:bg-background/90 text-lg px-8 py-6"
+            >
+              <MessageCircle className="mr-2 h-5 w-5" />
+              Falar no WhatsApp
+            </Button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Contact;
