@@ -8,7 +8,7 @@ const Header = () => {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border shadow-sm">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-card/98 backdrop-blur-sm border-b border-border shadow-lg">
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -18,7 +18,7 @@ const Header = () => {
               <p className="text-xs text-muted-foreground">Manutenção e Soluções Integradas</p>
             </div>
           </div>
-          <Button onClick={handleWhatsAppClick} className="bg-accent hover:bg-accent/90">
+          <Button onClick={handleWhatsAppClick} className="bg-primary hover:bg-primary/90 text-primary-foreground">
             <MessageCircle className="mr-2 h-4 w-4" />
             <span className="hidden sm:inline">Contato</span>
           </Button>

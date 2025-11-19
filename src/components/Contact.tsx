@@ -50,17 +50,17 @@ const Contact = () => {
             </Card>
           </div>
 
-          <div className="bg-gradient-to-r from-primary to-accent p-12 rounded-lg text-primary-foreground">
-            <h3 className="text-3xl font-bold mb-4">
+          <div className="bg-card border border-border p-12 rounded-lg">
+            <h3 className="text-3xl font-bold mb-4 text-foreground">
               Pronto para começar seu projeto?
             </h3>
-            <p className="text-xl mb-8 text-primary-foreground/90">
+            <p className="text-xl mb-8 text-card-foreground">
               Fale conosco agora e receba um orçamento claro e detalhado
             </p>
             <Button 
               size="lg"
               onClick={handleWhatsAppClick}
-              className="bg-background text-foreground hover:bg-background/90 text-lg px-8 py-6"
+              className="bg-primary text-primary-foreground hover:bg-primary/90 text-lg px-8 py-6"
             >
               <MessageCircle className="mr-2 h-5 w-5" />
               Falar no WhatsApp
