@@ -3,7 +3,7 @@ import { Target, Eye, Heart, Shield } from "lucide-react";
 
 const Values = () => {
   return (
-    <section className="py-20 bg-muted">
+    <section className="py-20 bg-secondary">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-12 text-center">
@@ -66,9 +66,9 @@ const Values = () => {
             </Card>
           </div>
 
-          <div className="mt-12 p-8 bg-accent/10 rounded-lg border border-accent/20">
+          <div className="mt-12 p-8 bg-card rounded-lg border border-border">
             <h3 className="text-2xl font-bold text-foreground mb-4">Orçamento Transparente</h3>
-            <p className="text-muted-foreground text-lg leading-relaxed">
+            <p className="text-card-foreground text-lg leading-relaxed">
               Aqui, você sabe exatamente pelo que está pagando. Trabalhamos com orçamentos totalmente discriminados, 
               onde cada item, serviço e custo é descrito de forma clara e transparente. Assim, você tem total 
               controle e segurança para tomar sua decisão — sem surpresas no final.
