@@ -21,6 +21,7 @@ export default defineConfig(({ mode }) => ({
       output: {
         manualChunks: {
           vendor: ['react', 'react-dom', 'react-router-dom'],
+          ui: ['@radix-ui/react-slot', 'class-variance-authority', 'clsx', 'tailwind-merge'],
         },
       },
     },
@@ -28,5 +29,13 @@ export default defineConfig(({ mode }) => ({
     assetsInlineLimit: 4096,
     // Optimize CSS code splitting
     cssCodeSplit: true,
+    // Enable minification and tree shaking
+    minify: 'terser',
+    terserOptions: {
+      compress: {
+        drop_console: true,
+        drop_debugger: true,
+      },
+    },
   },
 }));
