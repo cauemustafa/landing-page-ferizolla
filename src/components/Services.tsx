@@ -44,7 +44,7 @@ const Services = () => {
   return (
     <section id="servicos" className="py-20 bg-secondary">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
+        <div className="text-center mb-16 animate-fade-in">
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
             Nossos Serviços
           </h2>
@@ -54,8 +54,8 @@ const Services = () => {
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service) => (
-            <Card key={service.title} className="group hover:shadow-xl transition-all duration-300 overflow-hidden">
+          {services.map((service, index) => (
+            <Card key={service.title} className="group hover:shadow-xl transition-all duration-300 overflow-hidden animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
               <CardContent className="p-0">
                 {service.image && (
                   <div className="h-48 overflow-hidden">
@@ -78,7 +78,7 @@ const Services = () => {
           ))}
         </div>
 
-        <div className="mt-16 p-8 bg-secondary rounded-lg">
+        <div className="mt-16 p-8 bg-secondary rounded-lg animate-fade-in [animation-delay:600ms]">
           <h3 className="text-2xl font-bold text-foreground mb-4">Planos Especiais</h3>
           <p className="text-muted-foreground text-lg">
             Para casas de repouso, escolas, administradoras de condomínio e comércios em geral. 

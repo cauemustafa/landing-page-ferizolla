@@ -6,11 +6,11 @@ const Values = () => {
     <section id="valores" className="py-20 bg-secondary">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-12 text-center">
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-12 text-center animate-fade-in">
             Missão e Valores
           </h2>
           
-          <Card className="mb-8 border-primary/20">
+          <Card className="mb-8 border-primary/20 animate-fade-in [animation-delay:200ms]">
             <CardContent className="p-8">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
@@ -29,7 +29,7 @@ const Values = () => {
           </Card>
 
           <div className="grid md:grid-cols-3 gap-6">
-            <Card className="border-primary/20">
+            <Card className="border-primary/20 animate-fade-in [animation-delay:300ms]">
               <CardContent className="p-6">
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                   <Eye className="h-6 w-6 text-primary" />
@@ -41,7 +41,7 @@ const Values = () => {
               </CardContent>
             </Card>
 
-            <Card className="border-primary/20">
+            <Card className="border-primary/20 animate-fade-in [animation-delay:400ms]">
               <CardContent className="p-6">
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                   <Heart className="h-6 w-6 text-primary" />
@@ -53,7 +53,7 @@ const Values = () => {
               </CardContent>
             </Card>
 
-            <Card className="border-primary/20">
+            <Card className="border-primary/20 animate-fade-in [animation-delay:500ms]">
               <CardContent className="p-6">
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                   <Shield className="h-6 w-6 text-primary" />
@@ -66,7 +66,7 @@ const Values = () => {
             </Card>
           </div>
 
-          <div className="mt-12 p-8 bg-card rounded-lg border border-border">
+          <div className="mt-12 p-8 bg-card rounded-lg border border-border animate-fade-in [animation-delay:600ms]">
             <h3 className="text-2xl font-bold text-foreground mb-4">Orçamento Transparente</h3>
             <p className="text-card-foreground text-lg leading-relaxed">
               Aqui, você sabe exatamente pelo que está pagando. Trabalhamos com orçamentos totalmente discriminados, 

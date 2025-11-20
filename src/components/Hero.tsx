@@ -24,13 +24,13 @@ const Hero = () => {
       
       <div className="container relative z-10 px-4 py-20 mx-auto">
         <div className="max-w-3xl">
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground mb-6 leading-tight">
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground mb-6 leading-tight animate-fade-in">
             Todas as soluções que você precisa, em um só lugar
           </h1>
-          <p className="text-xl md:text-2xl text-card-foreground mb-8 leading-relaxed">
+          <p className="text-xl md:text-2xl text-card-foreground mb-8 leading-relaxed animate-fade-in [animation-delay:200ms]">
             Manutenção, serralheria e soluções integradas para proprietários de imóveis comerciais e residenciais em Pinheiros, São Paulo.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4">
+          <div className="flex flex-col sm:flex-row gap-4 animate-fade-in [animation-delay:400ms]">
             <Button 
               size="lg" 
               onClick={handleWhatsAppClick}
