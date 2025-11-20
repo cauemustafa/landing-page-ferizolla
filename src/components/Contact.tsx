@@ -4,11 +4,11 @@ import { MessageCircle, MapPin, Mail } from "lucide-react";
 
 const Contact = () => {
   const handleWhatsAppClick = () => {
-    window.open("https://wa.me/5511999999999", "_blank");
+    window.open(`https://wa.me/${import.meta.env.VITE_WHATSAPP_NUMBER}`, "_blank");
   };
 
   return (
-    <section className="py-20 bg-background">
+    <section id="contato" className="py-20 bg-background">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
@@ -35,7 +35,7 @@ const Contact = () => {
                   <Mail className="h-6 w-6 text-primary" />
                 </div>
                 <h3 className="font-semibold text-foreground mb-2">Email</h3>
-                <p className="text-muted-foreground text-sm">ferizollasolucoesintegradas@gmail.com</p>
+                <p className="text-muted-foreground text-sm">{import.meta.env.VITE_EMAIL_ADDRESS}</p>
               </CardContent>
             </Card>
 
