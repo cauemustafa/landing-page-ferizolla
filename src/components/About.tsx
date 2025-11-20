@@ -3,11 +3,11 @@ const About = () => {
     <section id="sobre" className="py-20 bg-background">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-8 text-center">
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-8 text-center animate-fade-in">
             Quem Somos
           </h2>
           
-          <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
+          <div className="space-y-6 text-lg text-muted-foreground leading-relaxed animate-fade-in [animation-delay:200ms]">
             <p>
               A <span className="font-semibold text-foreground">Ferizolla</span> nasceu da visão de seu idealizador, 
               um profissional com ampla experiência na produção de eventos, onde desenvolveu profundo conhecimento 
