@@ -15,4 +15,18 @@ export default defineConfig(({ mode }) => ({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  build: {
+    // Optimize chunk sizes
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ['react', 'react-dom', 'react-router-dom'],
+        },
+      },
+    },
+    // Ensure assets have content hashes for cache busting
+    assetsInlineLimit: 4096,
+    // Optimize CSS code splitting
+    cssCodeSplit: true,
+  },
 }));
