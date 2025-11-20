@@ -14,7 +14,7 @@ const Hero = () => {
           src={heroImage}
           alt="Serviços de manutenção, serralheria e soluções integradas em Pinheiros, São Paulo"
           className="absolute inset-0 w-full h-full object-cover object-center"
-          fetchPriority="high"
+          loading="eager"
           width={1920}
           height={1080}
         />

@@ -1,8 +1,13 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { MessageCircle, MapPin, Mail } from "lucide-react";
+import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
 
 const Contact = () => {
+  const { elementRef: titleRef, isVisible: titleVisible } = useIntersectionObserver();
+  const { elementRef: cardsRef, isVisible: cardsVisible } = useIntersectionObserver();
+  const { elementRef: ctaRef, isVisible: ctaVisible } = useIntersectionObserver();
+
   const handleWhatsAppClick = () => {
     window.open(`https://wa.me/${import.meta.env.VITE_WHATSAPP_NUMBER}`, "_blank");
   };
@@ -11,15 +16,30 @@ const Contact = () => {
     <section id="contato" className="py-20 bg-background">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6 animate-fade-in">
-            Entre em Contato
-          </h2>
-          <p className="text-xl text-muted-foreground mb-12 animate-fade-in [animation-delay:200ms]">
-            Estamos prontos para atender suas necessidades com agilidade e profissionalismo
-          </p>
+          <div
+            ref={titleRef as React.RefObject<HTMLDivElement>}
+            className={`transition-all duration-700 ${
+              titleVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+            }`}
+          >
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
+              Entre em Contato
+            </h2>
+            <p className="text-xl text-muted-foreground mb-12">
+              Estamos prontos para atender suas necessidades com agilidade e profissionalismo
+            </p>
+          </div>
 
-          <div className="grid md:grid-cols-3 gap-6 mb-12">
-            <Card className="animate-fade-in [animation-delay:300ms]">
+          <div 
+            ref={cardsRef as React.RefObject<HTMLDivElement>}
+            className="grid md:grid-cols-3 gap-6 mb-12"
+          >
+            <Card 
+              className={`transition-all duration-700 ${
+                cardsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+              }`}
+              style={{ transitionDelay: cardsVisible ? '100ms' : '0ms' }}
+            >
               <CardContent className="p-6 text-center">
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-4">
                   <MapPin className="h-6 w-6 text-primary" />
@@ -29,7 +49,12 @@ const Contact = () => {
               </CardContent>
             </Card>
 
-            <Card className="animate-fade-in [animation-delay:400ms]">
+            <Card 
+              className={`transition-all duration-700 ${
+                cardsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+              }`}
+              style={{ transitionDelay: cardsVisible ? '200ms' : '0ms' }}
+            >
               <CardContent className="p-6 text-center">
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-4">
                   <Mail className="h-6 w-6 text-primary" />
@@ -39,7 +64,12 @@ const Contact = () => {
               </CardContent>
             </Card>
 
-            <Card className="animate-fade-in [animation-delay:500ms]">
+            <Card 
+              className={`transition-all duration-700 ${
+                cardsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+              }`}
+              style={{ transitionDelay: cardsVisible ? '300ms' : '0ms' }}
+            >
               <CardContent className="p-6 text-center">
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-4">
                   <MessageCircle className="h-6 w-6 text-primary" />
@@ -50,7 +80,12 @@ const Contact = () => {
             </Card>
           </div>
 
-          <div className="bg-card border border-border p-12 rounded-lg animate-fade-in [animation-delay:600ms]">
+          <div 
+            ref={ctaRef as React.RefObject<HTMLDivElement>}
+            className={`bg-card border border-border p-12 rounded-lg transition-all duration-700 ${
+              ctaVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+            }`}
+          >
             <h3 className="text-3xl font-bold mb-4 text-foreground">
               Pronto para começar seu projeto?
             </h3>

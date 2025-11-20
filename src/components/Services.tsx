@@ -1,5 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Wrench, Home, Shield, Cog, Sofa, Droplets } from "lucide-react";
+import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
 import metalworkImg from "@/assets/service-metalwork.jpg";
 import roofingImg from "@/assets/service-roofing.jpg";
 import furnitureImg from "@/assets/service-furniture.jpg";
@@ -41,10 +42,19 @@ const services = [
 ];
 
 const Services = () => {
+  const { elementRef: titleRef, isVisible: titleVisible } = useIntersectionObserver();
+  const { elementRef: gridRef, isVisible: gridVisible } = useIntersectionObserver();
+  const { elementRef: specialRef, isVisible: specialVisible } = useIntersectionObserver();
+
   return (
     <section id="servicos" className="py-20 bg-secondary">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16 animate-fade-in">
+        <div 
+          ref={titleRef as React.RefObject<HTMLDivElement>}
+          className={`text-center mb-16 transition-all duration-700 ${
+            titleVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+          }`}
+        >
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
             Nossos Serviços
           </h2>
@@ -53,9 +63,20 @@ const Services = () => {
           </p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div 
+          ref={gridRef as React.RefObject<HTMLDivElement>}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+        >
           {services.map((service, index) => (
-            <Card key={service.title} className="group hover:shadow-xl transition-all duration-300 overflow-hidden animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
+            <Card 
+              key={service.title} 
+              className={`group hover:shadow-xl transition-all duration-500 overflow-hidden ${
+                gridVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+              }`}
+              style={{ 
+                transitionDelay: gridVisible ? `${index * 100}ms` : '0ms'
+              }}
+            >
               <CardContent className="p-0">
                 {service.image && (
                   <div className="h-48 overflow-hidden">
@@ -78,7 +99,12 @@ const Services = () => {
           ))}
         </div>
 
-        <div className="mt-16 p-8 bg-secondary rounded-lg animate-fade-in [animation-delay:600ms]">
+        <div 
+          ref={specialRef as React.RefObject<HTMLDivElement>}
+          className={`mt-16 p-8 bg-secondary rounded-lg transition-all duration-700 ${
+            specialVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+          }`}
+        >
           <h3 className="text-2xl font-bold text-foreground mb-4">Planos Especiais</h3>
           <p className="text-muted-foreground text-lg">
             Para casas de repouso, escolas, administradoras de condomínio e comércios em geral. 
