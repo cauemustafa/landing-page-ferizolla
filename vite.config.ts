@@ -29,13 +29,11 @@ export default defineConfig(({ mode }) => ({
     assetsInlineLimit: 4096,
     // Optimize CSS code splitting
     cssCodeSplit: true,
-    // Enable minification and tree shaking
-    minify: 'terser',
-    terserOptions: {
-      compress: {
-        drop_console: true,
-        drop_debugger: true,
-      },
-    },
+    // Enable minification with esbuild (faster than terser)
+    minify: 'esbuild',
+  },
+  esbuild: {
+    // Drop console and debugger statements in production
+    drop: mode === 'production' ? ['console', 'debugger'] : [],
   },
 }));
