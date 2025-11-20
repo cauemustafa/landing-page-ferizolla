@@ -1,3 +1,8 @@
-import { useToast, toast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 
-export { useToast, toast };
+export { toast };
+
+// Re-export as useToast for compatibility
+export const useToast = () => ({
+  toast,
+});
