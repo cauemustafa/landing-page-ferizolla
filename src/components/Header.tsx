@@ -8,7 +8,6 @@ const navLinks = [
   { href: "servicos", label: "Serviços" },
   { href: "sobre", label: "Quem Somos" },
   { href: "valores", label: "Valores" },
-  { href: "contato", label: "Contato" },
 ];
 
 const Header = () => {
@@ -51,7 +50,7 @@ const Header = () => {
             <ThemeSwitcher />
             <Button onClick={handleWhatsAppClick} className="bg-primary hover:bg-primary/90 text-primary-foreground">
               <MessageCircle className="mr-2 h-4 w-4" />
-              <span className="hidden sm:inline">Contato</span>
+              <span className="hidden sm:inline">Falar no WhatsApp</span>
             </Button>
 
             {/* Mobile Navigation */}
