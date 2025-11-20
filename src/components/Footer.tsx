@@ -8,7 +8,7 @@ const Footer = () => {
           <div className="flex items-center gap-3">
             <img src={logo} alt="Ferizolla Logo" className="h-12 w-auto" />
             <div>
-              <h3 className="text-lg font-bold text-foreground">FERIZOLLA</h3>
+              <p className="text-lg font-bold text-foreground">FERIZOLLA</p>
               <p className="text-sm text-muted-foreground">Manutenção e Soluções Integradas</p>
             </div>
           </div>
