@@ -9,10 +9,15 @@ const Hero = () => {
 
   return (
     <section className="dark relative min-h-[90vh] flex items-center justify-center overflow-hidden">
-      <div 
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${heroImage})` }}
-      >
+      <div className="absolute inset-0">
+        <img 
+          src={heroImage}
+          alt="Serviços de manutenção, serralheria e soluções integradas em Pinheiros, São Paulo"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+          fetchPriority="high"
+          width={1920}
+          height={1080}
+        />
         {/* Overlay escuro para melhorar legibilidade do texto */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-black/70" />
       </div>
