@@ -1,5 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { Target, Eye, Heart, Shield } from "lucide-react";
+import { Target, Eye, Heart, Shield, Sparkles } from "lucide-react";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
 
 const Values = () => {
@@ -28,18 +28,18 @@ const Values = () => {
             }`}
           >
             <CardContent className="p-8">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                  <Target className="h-6 w-6 text-primary" />
-                </div>
-                <div>
-                  <h3 className="text-2xl font-bold text-foreground mb-3">Missão</h3>
+              <div className="flex-col items-start justify-center gap-4 mb-2">
+                <div className="flex justify-start items-center gap-4 mb-4">
+                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <Target className="h-6 w-6 text-primary" />
+                  </div>
+                    <h3 className="text-2xl font-bold text-foreground text-center my-4">Missão</h3>
+                  </div>
                   <p className="text-muted-foreground text-lg leading-relaxed">
                     Oferecer serviços com excelência, garantindo confiança e total satisfação aos nossos clientes. 
                     Nosso compromisso é entender as necessidades de cada pessoa, entregando soluções sob medida 
                     com profissionalismo, atenção e dedicação.
                   </p>
-                </div>
               </div>
             </CardContent>
           </Card>
@@ -55,10 +55,12 @@ const Values = () => {
               style={{ transitionDelay: valuesVisible ? '100ms' : '0ms' }}
             >
               <CardContent className="p-6">
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                  <Eye className="h-6 w-6 text-primary" />
+                <div className="flex items-center justify-start gap-4 mb-4">
+                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <Sparkles className="h-6 w-6 text-primary" />
+                  </div>
+                  <h3 className="text-xl font-bold text-foreground text-center">Excelência</h3>
                 </div>
-                <h3 className="text-xl font-bold text-foreground mb-3">Excelência</h3>
                 <p className="text-muted-foreground">
                   Qualidade em cada detalhe, sempre atentos às expectativas dos clientes.
                 </p>
@@ -72,10 +74,12 @@ const Values = () => {
               style={{ transitionDelay: valuesVisible ? '200ms' : '0ms' }}
             >
               <CardContent className="p-6">
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                  <Heart className="h-6 w-6 text-primary" />
+                <div className="flex items-center justify-start gap-4 mb-4">
+                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <Heart className="h-6 w-6 text-primary" />
+                  </div>
+                  <h3 className="text-xl font-bold text-foreground text-center">Atendimento Humanizado</h3>
                 </div>
-                <h3 className="text-xl font-bold text-foreground mb-3">Atendimento Humanizado</h3>
                 <p className="text-muted-foreground">
                   Valorizamos o relacionamento, ouvindo com empatia e buscando superar expectativas.
                 </p>
@@ -89,10 +93,12 @@ const Values = () => {
               style={{ transitionDelay: valuesVisible ? '300ms' : '0ms' }}
             >
               <CardContent className="p-6">
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                  <Shield className="h-6 w-6 text-primary" />
+                <div className="flex items-center justify-start gap-4 mb-4">
+                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <Shield className="h-6 w-6 text-primary" />
+                  </div>
+                  <h3 className="text-xl font-bold text-foreground text-center">Confiança</h3>
                 </div>
-                <h3 className="text-xl font-bold text-foreground mb-3">Confiança</h3>
                 <p className="text-muted-foreground">
                   Parcerias sólidas baseadas em transparência, respeito e responsabilidade.
                 </p>
@@ -106,7 +112,12 @@ const Values = () => {
               transparencyVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
             }`}
           >
-            <h3 className="text-2xl font-bold text-foreground mb-4">Orçamento Transparente</h3>
+            <div className="flex justify-start items-center gap-4 mb-4">
+              <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                <Eye className="h-6 w-6 text-primary" />
+              </div>
+              <h3 className="text-2xl font-bold text-foreground my-4 text-center">Orçamento Transparente</h3>
+            </div>
             <p className="text-card-foreground text-lg leading-relaxed">
               Aqui, você sabe exatamente pelo que está pagando. Trabalhamos com orçamentos totalmente discriminados, 
               onde cada item, serviço e custo é descrito de forma clara e transparente. Assim, você tem total 
