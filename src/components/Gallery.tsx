@@ -66,6 +66,36 @@ const projects = [
     title: "Pintura de Janelas",
     category: "Manutenção",
   },
+  {
+    src: "/gallery/Pintura de janelas.jpg",
+    title: "Pintura de Janelas (1)",
+    category: "Manutenção",
+  },
+  {
+    src: "/gallery/Restauração de portão e cobertura - SINPCRESP.jpg",
+    title: "Restauração de Portão e Cobertura",
+    category: "Serralheria",
+  },
+  {
+    src: "/gallery/Restauração portão 1.jpg",
+    title: "Restauração de Portão (1)",
+    category: "Serralheria",
+  },
+  {
+    src: "/gallery/Restauração portão 2.jpg",
+    title: "Restauração de Portão (2)",
+    category: "Serralheria",
+  },
+  {
+    src: "/gallery/portao para pet sob medida.jpg",
+    title: "Portão para Pet Sob Medida",
+    category: "Serralheria",
+  },
+  {
+    src: "/gallery/Restauração de portão e cobertura - SINPCRESP 2.jpg",
+    title: "Restauração de Portão e Cobertura - SINCRESP",
+    category: "Serralheria",
+  },
 ];
 
 const categories = [
