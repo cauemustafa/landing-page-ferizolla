@@ -4,6 +4,9 @@ import TimelineItem from "@/components/ui/timeline-item";
 import metalworkImg from "@/assets/service-metalwork.jpg";
 import roofingImg from "@/assets/service-roofing.jpg";
 import furnitureImg from "@/assets/service-furniture.jpg";
+import structuresImg from "@/assets/service-structures.jpg";
+import maintenanceImg from "@/assets/service-maintenance.jpg";
+import waterproofingImg from "@/assets/service-waterproofing.jpg";
 
 const services = [
   {
@@ -28,19 +31,19 @@ const services = [
     icon: Shield,
     title: "Estruturas Metálicas",
     description: "Instalação de estruturas metálicas, grades de segurança e proteções.",
-    image: metalworkImg,
+    image: structuresImg,
   },
   {
     icon: Cog,
     title: "Manutenções Preventivas",
     description: "Manutenções corretivas e preventivas para seu imóvel ou estabelecimento.",
-    image: roofingImg,
+    image: maintenanceImg,
   },
   {
     icon: Droplets,
     title: "Impermeabilização",
     description: "Serviços especializados de impermeabilização para proteção total.",
-    image: furnitureImg,
+    image: waterproofingImg,
   },
 ];
 
