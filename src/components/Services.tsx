@@ -1,6 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Wrench, Home, Shield, Cog, Sofa, Droplets } from "lucide-react";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
+import { useTimelineItemAnimation } from "@/hooks/use-timeline-item-animation";
 import metalworkImg from "@/assets/service-metalwork.jpg";
 import roofingImg from "@/assets/service-roofing.jpg";
 import furnitureImg from "@/assets/service-furniture.jpg";
@@ -28,23 +29,24 @@ const services = [
     icon: Shield,
     title: "Estruturas Metálicas",
     description: "Instalação de estruturas metálicas, grades de segurança e proteções.",
+    image: metalworkImg,
   },
   {
     icon: Cog,
     title: "Manutenções Preventivas",
     description: "Manutenções corretivas e preventivas para seu imóvel ou estabelecimento.",
+    image: roofingImg,
   },
   {
     icon: Droplets,
     title: "Impermeabilização",
     description: "Serviços especializados de impermeabilização para proteção total.",
+    image: furnitureImg,
   },
 ];
 
 const Services = () => {
   const { elementRef: titleRef, isVisible: titleVisible } = useIntersectionObserver();
-  const { elementRef: gridRef, isVisible: gridVisible } = useIntersectionObserver();
-  const { elementRef: specialRef, isVisible: specialVisible } = useIntersectionObserver();
 
   return (
     <section id="servicos" className="py-20 bg-secondary">
@@ -63,53 +65,50 @@ const Services = () => {
           </p>
         </div>
         
-        <div 
-          ref={gridRef as React.RefObject<HTMLDivElement>}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-        >
-          {services.map((service, index) => (
-            <Card 
-              key={service.title} 
-              className={`group hover:shadow-xl transition-all duration-500 overflow-hidden ${
-                gridVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-              }`}
-              style={{ 
-                transitionDelay: gridVisible ? `${index * 100}ms` : '0ms'
-              }}
-            >
-              <CardContent className="p-0">
-                {service.image && (
-                  <div className="h-48 overflow-hidden">
-                    <img 
-                      src={service.image} 
-                      alt={service.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
-                )}
-                <div className="p-6">
-                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                    <service.icon className="h-6 w-6 text-primary" />
-                  </div>
-                  <h3 className="text-xl font-semibold text-foreground mb-2">{service.title}</h3>
-                  <p className="text-muted-foreground">{service.description}</p>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+        <div className="relative mt-16 max-w-4xl mx-auto">
+          {/* Vertical line */}
+          <div className="absolute left-1/2 -translate-x-1/2 w-px h-full bg-primary/20 hidden md:block" />
 
-        <div 
-          ref={specialRef as React.RefObject<HTMLDivElement>}
-          className={`mt-16 p-8 bg-secondary rounded-lg transition-all duration-700 ${
-            specialVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-          }`}
-        >
-          <h3 className="text-2xl font-bold text-foreground mb-4">Planos Especiais</h3>
-          <p className="text-muted-foreground text-lg">
-            Para casas de repouso, escolas, administradoras de condomínio e comércios em geral. 
-            Soluções sob medida para o que você precisa, com orçamento claro, detalhado e sem surpresas.
-          </p>
+          {services.map((service, index) => {
+            const { elementRef, animationClasses, animationStyle } = useTimelineItemAnimation(index * 150, index % 2 !== 0);
+            return (
+              <div
+                key={service.title}
+                ref={elementRef as React.RefObject<HTMLDivElement>}
+                className={`mb-6 flex items-center w-full relative ${
+                  index % 2 === 0 ? 'md:justify-start' : 'md:justify-end'
+                }`}
+              >
+                {/* Timeline marker for desktop */}
+                <div className="hidden md:block absolute left-1/2 -translate-x-1/2 h-6 w-6 rounded-full bg-primary z-10 border-2 border-secondary" />
+
+                <div className={`flex flex-col md:flex-row items-center w-full md:w-1/2 ${index % 2 === 0 ? 'md:pr-8' : 'md:pl-8 flex-row-reverse'}`}
+>
+                  {/* Service Card */}
+                  <Card
+                    className={`group hover:shadow-xl overflow-hidden w-full ${animationClasses}`}
+                    style={animationStyle}
+                  >
+                    <CardContent className="p-0">
+                      {service.image && (
+                        <div className="h-48 overflow-hidden">
+                          <img
+                            src={service.image}
+                            alt={service.title}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          />
+                        </div>
+                      )}
+                      <div className="p-6">
+                        <h3 className="text-xl font-semibold text-foreground mb-2">{service.title}</h3>
+                        <p className="text-muted-foreground">{service.description}</p>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { MessageCircle } from "lucide-react";
+import { HandCoins } from "lucide-react";
 import heroImage from "@/assets/hero-image.jpg";
 
 const Hero = () => {
@@ -22,22 +22,22 @@ const Hero = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-black/70" />
       </div>
       
-      <div className="container relative z-10 px-4 py-20 mx-auto">
-        <div className="max-w-3xl">
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground mb-6 leading-tight animate-fade-in">
-            Todas as soluções que você precisa, em um só lugar
+      <div className="container relative z-10 px-4 mx-auto flex items-center justify-center h-full">
+        <div className="max-w-5xl text-center">
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground mb-6 leading-relaxed animate-fade-in">
+            Todas as soluções que você precisa, em um só <span className="text-muted-foreground">lugar</span>
           </h1>
           <p className="text-xl md:text-2xl text-card-foreground mb-8 leading-relaxed animate-fade-in [animation-delay:200ms]">
             Manutenção, serralheria e soluções integradas para proprietários de imóveis comerciais e residenciais em Pinheiros, São Paulo.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 animate-fade-in [animation-delay:400ms]">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in [animation-delay:400ms]">
             <Button 
               size="lg" 
               onClick={handleWhatsAppClick}
               className="text-lg px-8 py-6 bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg"
             >
-              <MessageCircle className="mr-2 h-5 w-5" />
-              Fale Conosco no WhatsApp
+              <HandCoins className="mr-1 h-5 w-5" />
+              Peça um Orçamento Agora
             </Button>
             <Button 
               size="lg" 

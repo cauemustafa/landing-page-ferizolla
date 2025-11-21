@@ -71,8 +71,8 @@ const Contact = () => {
               style={{ transitionDelay: cardsVisible ? '300ms' : '0ms' }}
             >
               <CardContent className="p-6 text-center">
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                  <MessageCircle className="h-6 w-6 text-primary" />
+                <div className="w-12 h-12 rounded-lg bg-whatsapp/10 flex items-center justify-center mx-auto mb-4">
+                  <MessageCircle className="h-6 w-6 text-whatsapp" />
                 </div>
                 <h3 className="font-semibold text-foreground mb-2">WhatsApp</h3>
                 <p className="text-muted-foreground">Atendimento Rápido</p>
@@ -95,7 +95,7 @@ const Contact = () => {
             <Button 
               size="lg"
               onClick={handleWhatsAppClick}
-              className="bg-primary text-primary-foreground hover:bg-primary/90 text-lg px-8 py-6"
+              className="bg-whatsapp text-white hover:bg-whatsapp hover:text-white text-lg px-8 py-6"
             >
               <MessageCircle className="mr-2 h-5 w-5" />
               Falar no WhatsApp

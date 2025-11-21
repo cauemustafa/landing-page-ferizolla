@@ -1,13 +1,15 @@
 import { lazy, Suspense } from "react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import { BackToTopButton } from "@/components/BackToTopButton";
+import Footer from "@/components/Footer"; // Direct import
 
 // Lazy load components below the fold for better performance
 const Services = lazy(() => import("@/components/Services"));
 const About = lazy(() => import("@/components/About"));
 const Values = lazy(() => import("@/components/Values"));
 const Contact = lazy(() => import("@/components/Contact"));
-const Footer = lazy(() => import("@/components/Footer"));
+const SpecialPlans = lazy(() => import("@/components/SpecialPlans"));
 
 const Index = () => {
   return (
@@ -17,14 +19,14 @@ const Index = () => {
         <Hero />
         <Suspense fallback={<div className="min-h-screen" />}>
           <Services />
+          <SpecialPlans />  
           <About />
           <Values />
           <Contact />
         </Suspense>
       </main>
-      <Suspense fallback={null}>
-        <Footer />
-      </Suspense>
+      <Footer /> {/* Footer is no longer lazy loaded */}
+      <BackToTopButton />
     </div>
   );
 };
