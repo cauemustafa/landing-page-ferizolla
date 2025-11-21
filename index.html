@@ -1,24 +1,111 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ferizolla - Manutenção e Soluções Integradas | Pinheiros, SP</title>
-    <meta name="description" content="Serviços de serralheria, coberturas, impermeabilização e manutenção em Pinheiros, São Paulo. Atendimento rápido e orçamento transparente." />
-    <meta name="author" content="Ferizolla" />
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Ferizolla - Manutenção e Soluções Integradas | Pinheiros, SP</title>
+		<meta
+			name="description"
+			content="Serviços de serralheria, coberturas, impermeabilização e manutenção em Pinheiros, São Paulo. Atendimento rápido e orçamento transparente."
+		/>
+		<meta name="author" content="Ferizolla" />
 
-    <meta property="og:title" content="Ferizolla - Manutenção e Soluções Integradas" />
-    <meta property="og:description" content="Serviços profissionais de serralheria, coberturas e manutenção em Pinheiros, SP. Entre em contato pelo WhatsApp." />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+		<meta
+			property="og:title"
+			content="Ferizolla - Manutenção e Soluções Integradas"
+		/>
+		<meta
+			property="og:description"
+			content="Serviços profissionais de serralheria, coberturas e manutenção em Pinheiros, SP. Atendimento rápido e orçamento transparente."
+		/>
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="/" />
+		<meta property="og:image" content="/opengraph-image.png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:locale" content="pt_BR" />
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Lovable" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
-  </head>
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta
+			name="twitter:title"
+			content="Ferizolla - Manutenção e Soluções Integradas"
+		/>
+		<meta
+			name="twitter:description"
+			content="Serviços profissionais de serralheria, coberturas e manutenção em Pinheiros, SP. Atendimento rápido e orçamento transparente."
+		/>
+		<meta name="twitter:image" content="/opengraph-image.png" />
 
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+		<meta name="robots" content="index, follow" />
+		<meta name="referrer" content="strict-origin-when-cross-origin" />
+		<meta name="color-scheme" content="light dark" />
+		<meta
+			name="theme-color"
+			media="(prefers-color-scheme: light)"
+			content="#ffffff"
+		/>
+		<meta
+			name="theme-color"
+			media="(prefers-color-scheme: dark)"
+			content="#0b1220"
+		/>
+		<meta name="msapplication-TileColor" content="#ffffff" />
+		<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="shortcut icon" href="/favicon.ico" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<meta name="apple-mobile-web-app-title" content="Ferizolla" />
+		<link rel="manifest" href="/site.webmanifest" />
+
+		<!-- Production domain https://ferizollasolucoesintegradas.com/-->
+		<!-- Development domain https://ferizolla-solucoes-integradas.vercel.app/-->
+		<!-- <link rel="canonical" href="https://ferizollasolucoesintegradas.com/" /> -->
+		<link
+			rel="canonical"
+			href="https://ferizolla-solucoes-integradas.vercel.app/"
+		/>
+
+		<!-- JSON-LD structured data for LocalBusiness (update values for production) -->
+		<!-- ALERT! Update address, opening hours and url before deploy to production -->
+
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "LocalBusiness",
+				"name": "Ferizolla",
+				"description": "Manutenção e Soluções Integradas em Pinheiros, São Paulo.",
+				"url": "https://ferizolla-solucoes-integradas.vercel.app/",
+				"telephone": "+55 11 97854-0758",
+				"email": "ferizollasolucoesintegradas@gmail.com",
+				"contactPoint": [
+					{
+						"@type": "ContactPoint",
+						"telephone": "+55 11 97854-0758",
+						"contactType": "customer service",
+						"areaServed": "BR",
+						"availableLanguage": ["Portuguese"]
+					}
+				],
+				"address": {
+					"@type": "PostalAddress",
+					"streetAddress": "Rua Exemplo, 123",
+					"addressLocality": "Pinheiros",
+					"addressRegion": "SP",
+					"postalCode": "05422-000",
+					"addressCountry": "BR"
+				},
+				"openingHours": ["Mo-Fr 08:00-18:00"],
+				"sameAs": [
+					"https://www.facebook.com/ferizollasolucoesintegradas",
+					"https://www.instagram.com/ferizollasolucoesintegradas"
+				],
+				"image": "/opengraph-image.png"
+			}
+		</script>
+	</head>
+
+	<body>
+		<div id="root"></div>
+		<script type="module" src="/src/main.tsx"></script>
+	</body>
 </html>
