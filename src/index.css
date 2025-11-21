@@ -24,6 +24,7 @@
     --input: 210 10% 85%;
     --ring: 210 8% 10%;
     --whatsapp: 149 76% 48%;
+    --gradient-primary: 210 8% 10%;
     --radius: 0.5rem;
   }
 
@@ -47,6 +48,7 @@
     --border: 210 8% 20%;
     --input: 210 8% 20%;
     --ring: 0 0% 100%;
+    --gradient-primary: 210 8% 10%;
   }
 }
 

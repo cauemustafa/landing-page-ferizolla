@@ -48,6 +48,7 @@ export default {
           foreground: "hsl(var(--card-foreground))",
         },
         whatsapp: "hsl(var(--whatsapp))",
+        "gradient-primary": "hsl(var(--gradient-primary))",
       },
       borderRadius: {
         lg: "var(--radius)",
