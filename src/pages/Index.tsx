@@ -10,6 +10,7 @@ const About = lazy(() => import("@/components/About"));
 const Values = lazy(() => import("@/components/Values"));
 const Contact = lazy(() => import("@/components/Contact"));
 const SpecialPlans = lazy(() => import("@/components/SpecialPlans"));
+const Gallery = lazy(() => import("@/components/Gallery"));
 
 const Index = () => {
   return (
@@ -19,7 +20,8 @@ const Index = () => {
         <Hero />
         <Suspense fallback={<div className="min-h-screen" />}>
           <Services />
-          <SpecialPlans />  
+          <SpecialPlans />
+          <Gallery />
           <About />
           <Values />
           <Contact />

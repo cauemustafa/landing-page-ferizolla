@@ -6,6 +6,7 @@ import logo from "@/assets/ferizolla-logo.jpg";
 
 const navLinks = [
   { href: "servicos", label: "Serviços" },
+  { href: "galeria", label: "Galeria" },
   { href: "sobre", label: "Quem Somos" },
   { href: "valores", label: "Valores" },
   { href: "contato", label: "Contato" },
