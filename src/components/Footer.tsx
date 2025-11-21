@@ -1,4 +1,5 @@
 import logo from "@/assets/ferizolla-logo.jpg";
+import { Github } from "lucide-react";
 
 const Footer = () => {
   return (
@@ -13,6 +14,20 @@ const Footer = () => {
             </div>
           </div>
           
+          <div className="flex-1 flex items-center justify-center">
+            <div className="flex items-center gap-2 text-center md:text-right">
+              <span className="text-sm">Desenvolvido por</span>
+              <a
+                href="https://github.com/cauemustafa"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-premium-silver hover:text-premium-white transition-colors duration-300 font-medium"
+              >
+                <Github size={16} />
+                Cauê Mustafá
+              </a>
+            </div>
+          </div>
           <div className="text-center md:text-right">
             <p className="text-sm text-muted-foreground mb-2">
               © {new Date().getFullYear()} Ferizolla. Todos os direitos reservados.
