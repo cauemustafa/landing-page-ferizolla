@@ -23,7 +23,7 @@ export default function PlanCard({ plan, index, visible }: { plan: Plan; index: 
       <div className="text-center">
         {/* Icon wrapper: stagger only this element using index-based delay */}
         <div
-          className={`w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-primary flex items-center justify-center shadow-elegant transition duration-700 ${
+          className={`w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-primary flex items-center justify-center shadow-elegant transition-[transform,opacity] duration-700 ${
             isVisible ? "scale-100 opacity-100" : "scale-90 opacity-80"
           }`}
           style={{ transitionDelay: isVisible ? `${index * 120}ms` : "0ms" }}
@@ -31,10 +31,10 @@ export default function PlanCard({ plan, index, visible }: { plan: Plan; index: 
           <Icon className={`h-10 w-10 text-white transition-transform duration-200 ${isVisible ? "scale-100" : "scale-90"}`} />
         </div>
 
-        <h3 className={`text-xl font-bold mb-3 text-foreground transition-colors duration-200`}>
+        <h3 className={`text-xl font-bold mb-3 text-foreground`}>
           {plan.title}
         </h3>
-        <p className={`text-muted-foreground transition-colors duration-200`}>
+        <p className={`text-muted-foreground`}>
           {plan.description}
         </p>
       </div>
