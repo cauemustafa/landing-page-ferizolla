@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
 import { Lightbox } from "./ui/lightbox";
 import { Button } from "./ui/button";
+import { X } from "lucide-react";
 
 // Import images
 import coberturaShapersImg from "@/assets/projects/cobertura-shapers.jpg";
@@ -19,7 +20,7 @@ const projects = [
   {
     src: coberturaShapersImg,
     title: "Cobertura Shapers Co.",
-    category: "Estruturas Metálicas",
+    category: "Coberturas e Telhados",
   },
   {
     src: portasProtecaoImg,
@@ -29,17 +30,17 @@ const projects = [
   {
     src: coberturaDomBoloImg,
     title: "Cobertura Retrátil - Dom Bolo",
-    category: "Estruturas Metálicas",
+    category: "Coberturas e Telhados",
   },
   {
     src: coberturaClaumarImg,
     title: "Cobertura - Claumar",
-    category: "Estruturas Metálicas",
+    category: "Coberturas e Telhados",
   },
   {
     src: molduraOvunImg,
     title: "Moldura para Banner - Ovun",
-    category: "Serralheria",
+    category:  "Serralheria",
   },
   {
     src: portaoMetalicoImg,
@@ -49,7 +50,7 @@ const projects = [
   {
     src: impermeabilizacaoTelhadoImg,
     title: "Impermeabilização de Telhado",
-    category: "Impermeabilização",
+    category: [ "Coberturas e Telhados", "Impermeabilização"],
   },
   {
     src: impermeabilizacaoFaculdadeImg,
@@ -78,12 +79,12 @@ const projects = [
   },
   {
     src: "/gallery/Restauração portão 1.jpg",
-    title: "Restauração de Portão (1)",
+    title: "Restauração de Portão (Antes)",
     category: "Serralheria",
   },
   {
     src: "/gallery/Restauração portão 2.jpg",
-    title: "Restauração de Portão (2)",
+    title: "Restauração de Portão (Depois)",
     category: "Serralheria",
   },
   {
@@ -94,14 +95,14 @@ const projects = [
   {
     src: "/gallery/Restauração de portão e cobertura - SINPCRESP 2.jpg",
     title: "Restauração de Portão e Cobertura - SINCRESP",
-    category: "Serralheria",
+    category: [ "Serralheria", "Coberturas e Telhados" ],
   },
 ];
 
 const categories = [
   "Todos",
-  "Estruturas Metálicas",
   "Serralheria",
+  "Coberturas e Telhados",
   "Impermeabilização",
   "Manutenção",
 ];
@@ -110,6 +111,7 @@ const Gallery = () => {
   const [selectedCategory, setSelectedCategory] = useState("Todos");
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [galleryModalOpen, setGalleryModalOpen] = useState(false);
 
   const { elementRef: titleRef, isVisible: titleVisible } = useIntersectionObserver();
   const { elementRef: filtersRef, isVisible: filtersVisible } = useIntersectionObserver();
@@ -117,7 +119,10 @@ const Gallery = () => {
   const filteredProjects =
     selectedCategory === "Todos"
       ? projects
-      : projects.filter((project) => project.category === selectedCategory);
+      : projects.filter((project) => {
+          const cats = Array.isArray(project.category) ? project.category : [project.category];
+          return cats.includes(selectedCategory);
+        });
 
   const openLightbox = (index: number) => {
     setCurrentImageIndex(index);
@@ -173,8 +178,8 @@ const Gallery = () => {
           ))}
         </div>
 
-        {/* Gallery Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Gallery Grid - Desktop Only */}
+        <div className="hidden lg:grid grid-cols-3 gap-6">
           {filteredProjects.map((project, index) => (
             <GalleryItem
               key={`${project.title}-${index}`}
@@ -185,14 +190,59 @@ const Gallery = () => {
           ))}
         </div>
 
+        {/* Mobile Preview + Open Gallery Button */}
+        <div className="lg:hidden space-y-6">
+          {/* Show first 3 projects as preview */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {filteredProjects.slice(0, 3).map((project, index) => (
+              <GalleryItem
+                key={`${project.title}-${index}`}
+                project={project}
+                index={index}
+                onClick={() => {
+                  setCurrentImageIndex(index);
+                  setGalleryModalOpen(true);
+                }}
+              />
+            ))}
+          </div>
+
+          {/* Open Gallery Button */}
+          {filteredProjects.length > 3 && (
+            <div className="flex justify-center">
+              <Button
+                onClick={() => {
+                  setCurrentImageIndex(0);
+                  setGalleryModalOpen(true);
+                }}
+                size="lg"
+                className="w-full sm:w-auto"
+              >
+                Ver Galeria Completa
+              </Button>
+            </div>
+          )}
+        </div>
+
         {/* Lightbox */}
         {lightboxOpen && (
           <Lightbox
-            images={filteredProjects}
+            images={filteredProjects as Parameters<typeof Lightbox>[0]['images']}
             currentIndex={currentImageIndex}
             onClose={closeLightbox}
             onNext={goToNext}
             onPrevious={goToPrevious}
+          />
+        )}
+
+        {/* Full-Screen Gallery Modal (Mobile) */}
+        {galleryModalOpen && (
+          <GalleryModal
+            projects={filteredProjects}
+            currentIndex={currentImageIndex}
+            onClose={() => setGalleryModalOpen(false)}
+            onNext={() => setCurrentImageIndex((prev) => (prev + 1) % filteredProjects.length)}
+            onPrevious={() => setCurrentImageIndex((prev) => (prev - 1 + filteredProjects.length) % filteredProjects.length)}
           />
         )}
       </div>
@@ -201,13 +251,14 @@ const Gallery = () => {
 };
 
 interface GalleryItemProps {
-  project: { src: string; title: string; category: string };
+  project: { src: string; title: string; category: string | string[] };
   index: number;
   onClick: () => void;
 }
 
 const GalleryItem: React.FC<GalleryItemProps> = ({ project, index, onClick }) => {
   const { elementRef, isVisible } = useIntersectionObserver({ threshold: 0.2 });
+  const categories = Array.isArray(project.category) ? project.category : [project.category];
 
   return (
     <div
@@ -227,8 +278,94 @@ const GalleryItem: React.FC<GalleryItemProps> = ({ project, index, onClick }) =>
         />
       </div>
       <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
-        <h3 className="text-lg font-bold text-foreground mb-1">{project.title}</h3>
-        <p className="text-sm text-muted-foreground">{project.category}</p>
+        <h3 className="text-lg font-bold text-foreground mb-2">{project.title}</h3>
+        <div className="flex flex-wrap gap-2">
+          {categories.map((cat) => (
+            <span key={cat} className="inline-block bg-primary/20 text-primary text-xs px-2 py-1 rounded">
+              {cat}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+interface GalleryModalProps {
+  projects: Array<{ src: string; title: string; category: string | string[] }>;
+  currentIndex: number;
+  onClose: () => void;
+  onNext: () => void;
+  onPrevious: () => void;
+}
+
+const GalleryModal: React.FC<GalleryModalProps> = ({
+  projects,
+  currentIndex,
+  onClose,
+  onNext,
+  onPrevious,
+}) => {
+  const currentProject = projects[currentIndex];
+  const categories = Array.isArray(currentProject.category)
+    ? currentProject.category
+    : [currentProject.category];
+
+  return (
+    <div className="fixed inset-0 bg-background/95 z-50 lg:hidden flex flex-col">
+      {/* Header */}
+      <div className="flex items-center justify-between p-4 border-b border-border">
+        <h2 className="text-lg font-bold text-foreground">{currentProject.title}</h2>
+        <button
+          onClick={onClose}
+          className="p-1 hover:bg-muted rounded transition-colors"
+          aria-label="Fechar galeria"
+        >
+          <X size={24} className="text-foreground" />
+        </button>
+      </div>
+
+      {/* Image Display */}
+      <div className="flex-1 overflow-hidden bg-muted flex items-center justify-center p-4">
+        <img
+          src={currentProject.src}
+          alt={currentProject.title}
+          className="max-w-full max-h-full object-contain"
+        />
+      </div>
+
+      {/* Info and Categories */}
+      <div className="p-4 border-t border-border space-y-3">
+        <div className="flex flex-wrap gap-2">
+          {categories.map((cat) => (
+            <span key={cat} className="inline-block bg-primary/20 text-primary text-xs px-2 py-1 rounded">
+              {cat}
+            </span>
+          ))}
+        </div>
+
+        {/* Counter */}
+        <p className="text-sm text-muted-foreground">
+          {currentIndex + 1} de {projects.length}
+        </p>
+
+        {/* Navigation Buttons */}
+        <div className="flex gap-2">
+          <Button
+            onClick={onPrevious}
+            variant="outline"
+            className="flex-1"
+          >
+            ← Anterior
+          </Button>
+          <Button
+            onClick={onNext}
+            variant="outline"
+            className="flex-1"
+          >
+            Próximo →
+          </Button>
+        </div>
       </div>
     </div>
   );
