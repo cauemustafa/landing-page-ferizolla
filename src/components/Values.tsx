@@ -28,8 +28,8 @@ const Values = () => {
             }`}
           >
             <CardContent className="p-8">
-              <div className="flex-col items-start justify-center gap-4 mb-2">
-                <div className="flex justify-start items-center gap-4 mb-4">
+              <div className="flex-col items-center justify-center gap-4 mb-2">
+                <div className="flex justify-center items-center gap-4 mb-4">
                   <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
                     <Target className="h-6 w-6 text-primary" />
                   </div>
@@ -55,7 +55,7 @@ const Values = () => {
               style={{ transitionDelay: valuesVisible ? '100ms' : '0ms' }}
             >
               <CardContent className="p-6">
-                <div className="flex items-center justify-start gap-4 mb-4">
+                <div className="flex items-center justify-center gap-4 mb-4">
                   <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
                     <Sparkles className="h-6 w-6 text-primary" />
                   </div>
@@ -74,7 +74,7 @@ const Values = () => {
               style={{ transitionDelay: valuesVisible ? '200ms' : '0ms' }}
             >
               <CardContent className="p-6">
-                <div className="flex items-center justify-start gap-4 mb-4">
+                <div className="flex items-center justify-center gap-4 mb-4">
                   <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
                     <Heart className="h-6 w-6 text-primary" />
                   </div>
@@ -93,7 +93,7 @@ const Values = () => {
               style={{ transitionDelay: valuesVisible ? '300ms' : '0ms' }}
             >
               <CardContent className="p-6">
-                <div className="flex items-center justify-start gap-4 mb-4">
+                <div className="flex items-center justify-center gap-4 mb-4">
                   <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
                     <Shield className="h-6 w-6 text-primary" />
                   </div>
@@ -112,7 +112,7 @@ const Values = () => {
               transparencyVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
             }`}
           >
-            <div className="flex justify-start items-center gap-4 mb-4">
+            <div className="flex justify-center items-center gap-4 mb-4">
               <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
                 <Eye className="h-6 w-6 text-primary" />
               </div>

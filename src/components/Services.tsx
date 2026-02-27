@@ -1,4 +1,3 @@
-import { Wrench, Home, Shield, Cog, Sofa, Droplets } from "lucide-react";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
 import TimelineItem from "@/components/ui/timeline-item";
 import metalworkImg from "@/assets/service-metalwork.jpg";
@@ -10,37 +9,31 @@ import waterproofingImg from "@/assets/service-waterproofing.jpg";
 
 const services = [
   {
-    icon: Wrench,
     title: "Serralheria Geral",
     description: "Serviços completos de serralheria para projetos residenciais e comerciais.",
     image: metalworkImg,
   },
   {
-    icon: Home,
     title: "Coberturas e Telhados",
     description: "Construção, manutenção e impermeabilização de telhados com garantia de qualidade.",
     image: roofingImg,
   },
   {
-    icon: Sofa,
     title: "Mobiliário sob Encomenda",
     description: "Móveis de metal personalizados para atender suas necessidades específicas.",
     image: furnitureImg,
   },
   {
-    icon: Shield,
     title: "Estruturas Metálicas",
     description: "Instalação de estruturas metálicas, grades de segurança e proteções.",
     image: structuresImg,
   },
   {
-    icon: Cog,
     title: "Manutenções Preventivas",
     description: "Manutenções corretivas e preventivas para seu imóvel ou estabelecimento.",
     image: maintenanceImg,
   },
   {
-    icon: Droplets,
     title: "Impermeabilização",
     description: "Serviços especializados de impermeabilização para proteção total.",
     image: waterproofingImg,

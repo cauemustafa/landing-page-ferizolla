@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
 import { Lightbox } from "./ui/lightbox";
 import { Button } from "./ui/button";
-import { X } from "lucide-react";
+import GalleryItem from "./ui/gallery-item"; // Import GalleryItem
+import GalleryModal from "./ui/gallery-modal"; // Import GalleryModal
 
 // Import images
 import coberturaShapersImg from "@/assets/projects/cobertura-shapers.jpg";
@@ -14,7 +15,14 @@ import portaoMetalicoImg from "@/assets/projects/portao-metalico.jpg";
 import impermeabilizacaoTelhadoImg from "@/assets/projects/impermeabilizacao-telhado.jpg";
 import impermeabilizacaoFaculdadeImg from "@/assets/projects/impermeabilizacao-faculdade.jpg";
 import letreiroDomBoloImg from "@/assets/projects/letreiro-dom-bolo.jpg";
-import pinturaJanelasImg from "@/assets/projects/pintura-janelas.jpg";
+import pinturaJanelas1Img from "@/assets/projects/pintura-janelas-1.jpg";
+import pinturaJanelas2Img from "@/assets/projects/pintura-janelas-2.jpg";
+import restauracaoPortaoCoberturaSinpcrespAntesImg from "@/assets/projects/restauracao-portao-cobertura-sinpcresp-antes.jpg";
+import restauracaoPortaoAntesImg from "@/assets/projects/restauracao-portao-antes.jpg";
+import restauracaoPortaoDepoisImg from "@/assets/projects/restauracao-portao-depois.jpg";
+import portaoPetMedidaImg from "@/assets/projects/portao-para-pet-sob-medida.jpg";
+import restauracaoPortaoCoberturaSinpcrespDepoisImg from "@/assets/projects/restauracao-portao-cobertura-sinpcresp-depois.jpg";
+
 
 const projects = [
   {
@@ -63,39 +71,39 @@ const projects = [
     category: "Manutenção",
   },
   {
-    src: pinturaJanelasImg,
+    src: pinturaJanelas1Img,
     title: "Pintura de Janelas",
     category: "Manutenção",
   },
   {
-    src: "/gallery/Pintura de janelas.jpg",
-    title: "Pintura de Janelas (1)",
+    src: pinturaJanelas2Img,
+    title: "Pintura de Janelas", 
     category: "Manutenção",
   },
   {
-    src: "/gallery/Restauração de portão e cobertura - SINPCRESP.jpg",
-    title: "Restauração de Portão e Cobertura",
-    category: "Serralheria",
+    src: restauracaoPortaoCoberturaSinpcrespAntesImg,
+    title: "Restauração de Portão e Cobertura - SINCRESP (Antes)",
+    category: [ "Serralheria", "Coberturas e Telhados" ],
   },
   {
-    src: "/gallery/Restauração portão 1.jpg",
+    src: restauracaoPortaoCoberturaSinpcrespDepoisImg,
+    title: "Restauração de Portão e Cobertura - SINCRESP (Depois)",
+    category: [ "Serralheria", "Coberturas e Telhados" ],
+  },
+  {
+    src: restauracaoPortaoAntesImg,
     title: "Restauração de Portão (Antes)",
     category: "Serralheria",
   },
   {
-    src: "/gallery/Restauração portão 2.jpg",
+    src: restauracaoPortaoDepoisImg,
     title: "Restauração de Portão (Depois)",
     category: "Serralheria",
   },
   {
-    src: "/gallery/portao para pet sob medida.jpg",
+    src: portaoPetMedidaImg,
     title: "Portão para Pet Sob Medida",
     category: "Serralheria",
-  },
-  {
-    src: "/gallery/Restauração de portão e cobertura - SINPCRESP 2.jpg",
-    title: "Restauração de Portão e Cobertura - SINCRESP",
-    category: [ "Serralheria", "Coberturas e Telhados" ],
   },
 ];
 
@@ -194,7 +202,7 @@ const Gallery = () => {
         <div className="lg:hidden space-y-6">
           {/* Show first 3 projects as preview */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {filteredProjects.slice(0, 3).map((project, index) => (
+            {filteredProjects.slice(0, 4).map((project, index) => (
               <GalleryItem
                 key={`${project.title}-${index}`}
                 project={project}
@@ -247,127 +255,6 @@ const Gallery = () => {
         )}
       </div>
     </section>
-  );
-};
-
-interface GalleryItemProps {
-  project: { src: string; title: string; category: string | string[] };
-  index: number;
-  onClick: () => void;
-}
-
-const GalleryItem: React.FC<GalleryItemProps> = ({ project, index, onClick }) => {
-  const { elementRef, isVisible } = useIntersectionObserver({ threshold: 0.2 });
-  const categories = Array.isArray(project.category) ? project.category : [project.category];
-
-  return (
-    <div
-      ref={elementRef as React.RefObject<HTMLDivElement>}
-      className={`group relative overflow-hidden rounded-lg shadow-lg cursor-pointer transition-all duration-700 hover:shadow-elegant ${
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-      }`}
-      style={{ transitionDelay: isVisible ? `${index * 50}ms` : "0ms" }}
-      onClick={onClick}
-    >
-      <div className="aspect-video overflow-hidden bg-muted">
-        <img
-          src={project.src}
-          alt={project.title}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-          loading="lazy"
-        />
-      </div>
-      <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
-        <h3 className="text-lg font-bold text-foreground mb-2">{project.title}</h3>
-        <div className="flex flex-wrap gap-2">
-          {categories.map((cat) => (
-            <span key={cat} className="inline-block bg-primary/20 text-primary text-xs px-2 py-1 rounded">
-              {cat}
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-};
-
-interface GalleryModalProps {
-  projects: Array<{ src: string; title: string; category: string | string[] }>;
-  currentIndex: number;
-  onClose: () => void;
-  onNext: () => void;
-  onPrevious: () => void;
-}
-
-const GalleryModal: React.FC<GalleryModalProps> = ({
-  projects,
-  currentIndex,
-  onClose,
-  onNext,
-  onPrevious,
-}) => {
-  const currentProject = projects[currentIndex];
-  const categories = Array.isArray(currentProject.category)
-    ? currentProject.category
-    : [currentProject.category];
-
-  return (
-    <div className="fixed inset-0 bg-background/95 z-50 lg:hidden flex flex-col">
-      {/* Header */}
-      <div className="flex items-center justify-between p-4 border-b border-border">
-        <h2 className="text-lg font-bold text-foreground">{currentProject.title}</h2>
-        <button
-          onClick={onClose}
-          className="p-1 hover:bg-muted rounded transition-colors"
-          aria-label="Fechar galeria"
-        >
-          <X size={24} className="text-foreground" />
-        </button>
-      </div>
-
-      {/* Image Display */}
-      <div className="flex-1 overflow-hidden bg-muted flex items-center justify-center p-4">
-        <img
-          src={currentProject.src}
-          alt={currentProject.title}
-          className="max-w-full max-h-full object-contain"
-        />
-      </div>
-
-      {/* Info and Categories */}
-      <div className="p-4 border-t border-border space-y-3">
-        <div className="flex flex-wrap gap-2">
-          {categories.map((cat) => (
-            <span key={cat} className="inline-block bg-primary/20 text-primary text-xs px-2 py-1 rounded">
-              {cat}
-            </span>
-          ))}
-        </div>
-
-        {/* Counter */}
-        <p className="text-sm text-muted-foreground">
-          {currentIndex + 1} de {projects.length}
-        </p>
-
-        {/* Navigation Buttons */}
-        <div className="flex gap-2">
-          <Button
-            onClick={onPrevious}
-            variant="outline"
-            className="flex-1"
-          >
-            ← Anterior
-          </Button>
-          <Button
-            onClick={onNext}
-            variant="outline"
-            className="flex-1"
-          >
-            Próximo →
-          </Button>
-        </div>
-      </div>
-    </div>
   );
 };
 
